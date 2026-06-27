@@ -238,15 +238,21 @@ def resolution_time_box_plot(df):
     )
     return fig
 
-def confidence_probs_chart(probs):
-    """Generates a bar chart showing the model's confidence across classes."""
-    data = pd.DataFrame({
-        "Severity": list(probs.keys()),
-        "Confidence (%)": [val * 100 for val in probs.values()]
-    })
-    data["Severity"] = pd.Categorical(data["Severity"], categories=["Critical", "High", "Medium", "Low"], ordered=True)
-    data = data.sort_values("Severity")
-    
+def confidence_probs_chart(confidence_dict):
+    """Generates a bar chart showing the model's confidence across all severity classes."""
+    if not confidence_dict:
+        confidence_dict = {"Critical": 0.0, "High": 0.0, "Medium": 0.0, "Low": 0.0}
+
+    ordered_labels = ["Critical", "High", "Medium", "Low"]
+    chart_data = []
+    for label in ordered_labels:
+        probability = confidence_dict.get(label, 0.0)
+        chart_data.append({
+            "Severity": label,
+            "Confidence (%)": float(probability) * 100
+        })
+
+    data = pd.DataFrame(chart_data)
     fig = px.bar(
         data,
         x="Severity",

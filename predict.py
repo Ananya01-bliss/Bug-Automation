@@ -38,7 +38,7 @@ def clean_text(text):
     text = re.sub(r'\s+', ' ', text).strip()
     return text
 
-def predict_severity(title, description):
+def predict_severity(title, description, debug=False):
     """Predicts severity from title and description.
     
     Returns:
@@ -54,6 +54,9 @@ def predict_severity(title, description):
         # Default fallback if input text is completely empty
         return "Medium", {label: 0.25 for label in ["Critical", "High", "Medium", "Low"]}
         
+    if debug:
+        print(f"[DEBUG] Prediction input text: {cleaned}")
+
     # Transform text using the trained vectorizer
     features = vectorizer.transform([cleaned])
     

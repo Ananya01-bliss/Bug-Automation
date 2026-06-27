@@ -7,7 +7,7 @@ import json
 # Import local modules
 from utils import load_data, apply_filters, compute_kpis
 import charts
-from predict import predict_severity, severity_to_priority
+from predict import predict_severity, severity_to_priority, clean_text
 from kanban import render_kanban_page
 
 # Page Configuration
@@ -287,7 +287,8 @@ elif page == "🧠 Classify New Bug":
                     "Assignee (Developer)", 
                     ["Grace Hopper", "Ken Thompson", "Linus Torvalds", "Ada Lovelace", "Alan Turing", "Margaret Hamilton", "Guido van Rossum", "Dennis Ritchie", "Unassigned"]
                 )
-                
+
+            show_debug_text = st.checkbox("Show debug text for prediction", value=False)
             submit_btn = st.button("Classify and Ingest Bug", type="primary", use_container_width=True)
             
         if submit_btn:
@@ -295,9 +296,18 @@ elif page == "🧠 Classify New Bug":
                 st.error("⚠️ Please fill in both the Bug Title and Detailed Description.")
             else:
                 # Classify using the ML Model
+                cleaned_debug_text = clean_text(f"{title_input} {desc_input}")
                 with st.spinner("Classifying bug text..."):
-                    predicted_sev, confidence_dict = predict_severity(title_input, desc_input)
+                    predicted_sev, confidence_dict = predict_severity(
+                        title_input,
+                        desc_input,
+                        debug=show_debug_text
+                    )
                     suggested_priority = severity_to_priority(predicted_sev)
+
+                if show_debug_text:
+                    st.caption("Debug input sent to the vectorizer")
+                    st.code(cleaned_debug_text if cleaned_debug_text else "<empty>")
                     
                 # Auto-generate Bug ID
                 df_bugs = pd.read_csv(DATA_PATH)

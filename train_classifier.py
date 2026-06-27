@@ -7,6 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.utils.class_weight import compute_sample_weight
 import joblib
 
 def clean_text(text):
@@ -78,9 +79,9 @@ def train():
     baseline_accuracy = majority_count / len(df)
     print(f"Majority class baseline: {baseline_accuracy:.4f} ({majority_class})")
     
-    # Feature extraction (TF-IDF Vectorizer)
-    print("Vectorizing text using TF-IDF...")
-    vectorizer = TfidfVectorizer(stop_words='english', max_features=5000)
+    # Feature extraction (TF-IDF Vectorizer with unigrams + bigrams)
+    print("Vectorizing text using TF-IDF with unigrams and bigrams...")
+    vectorizer = TfidfVectorizer(ngram_range=(1, 2), stop_words='english', max_features=5000)
     X = vectorizer.fit_transform(df["cleaned_text"])
     y = df["severity"]
     
@@ -89,10 +90,11 @@ def train():
         X, y, test_size=0.20, random_state=42, stratify=y
     )
     
-    # Train Multinomial Naive Bayes model
-    print("Training Multinomial Naive Bayes model...")
+    # Train Multinomial Naive Bayes model with balanced sample weights
+    print("Training Multinomial Naive Bayes model with balanced sample weights...")
+    sample_weight = compute_sample_weight('balanced', y_train)
     model = MultinomialNB()
-    model.fit(X_train, y_train)
+    model.fit(X_train, y_train, sample_weight=sample_weight)
     
     # Evaluation
     train_acc = model.score(X_train, y_train)

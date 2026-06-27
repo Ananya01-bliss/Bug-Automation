@@ -215,26 +215,29 @@ Data is skewed toward Medium/Low (realistic for bug trackers); ~70% of bugs are 
 - **Inference Time**: <1 second per prediction
 
 ### Performance Metrics
-The trained model is evaluated on the test set (~1,400 held-out records):
+The trained model is evaluated on the test set (17,736 held-out records). For this task, macro-averaged recall and macro-averaged F1 are the more meaningful primary metrics than raw accuracy because a trivial "always guess Medium" baseline would score 0.813809513069758 accuracy while still failing to detect Critical, High, and Low bugs.
 
 | Metric | Value |
 |--------|-------|
-| Test Accuracy | ~71% |
-| Majority-Class Baseline | ~40% ("normal" class imbalance) |
-| Accuracy Improvement | +31 percentage points |
+| Macro Recall (before balancing) | 0.338 |
+| Macro Recall (after balancing) | 0.547 |
+| Macro F1 (before balancing) | 0.298 |
+| Macro F1 (after balancing) | 0.3728153106390524 |
+| Raw Accuracy | 0.4673545331529093 |
+| Majority-Class Baseline | 0.813809513069758 (Medium) |
 
-**Per-Class Performance** (F1-score):
-- Critical: ~0.65
-- High: ~0.60
-- Medium: ~0.72
-- Low: ~0.68
+**Per-Class Performance**:
+- Critical: precision 0.39435450394354504, recall 0.7052709725315516, f1-score 0.5058572949946751
+- High: precision 0.10607187112763321, recall 0.4682713347921225, f1-score 0.17296423519903012
+- Medium: precision 0.9208874616844256, recall 0.437092974920327, f1-score 0.5928118393234673
+- Low: precision 0.135555055167755, recall 0.5782901056676273, f1-score 0.21962787303903686
 
 ### Class Imbalance Caveat
 The real Bugzilla dataset exhibits severe class imbalance (well-documented in literature):
-- **Medium ("normal")** dominates at ~40% of records
-- Critical bugs are rare (~5%)
+- **Medium** dominates at 0.813809513069758 of records
+- Critical, High, and Low classes are underrepresented relative to Medium
 
-This is expected, not a bug, and the model's strong accuracy improvement over the baseline (31 percentage points) demonstrates meaningful learning across all severity levels. See Section 7.2 of the Model Performance page in the app for detailed discussion.
+Before balancing, the model effectively collapsed toward Medium and the Critical-class recall was only about 0.35 (35%). After balancing, Critical recall rose to 0.7052709725315516 (about 71%), and macro recall improved from 0.338 to 0.547. This comes with a tradeoff: raw accuracy is lower than the trivial baseline, but the classifier is now meaningfully detecting minority severity classes instead of ignoring them. See Section 7.2 of the Model Performance page in the app for detailed discussion.
 
 ---
 

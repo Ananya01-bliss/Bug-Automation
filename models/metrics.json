@@ -1,0 +1,78 @@
+{
+    "dataset_size": 88678,
+    "majority_class_baseline": 0.813809513069758,
+    "majority_class_name": "Medium",
+    "test_accuracy": 0.8338971583220568,
+    "train_accuracy": 0.8363451833892476,
+    "classification_report": {
+        "Critical": {
+            "precision": 0.7617504051863857,
+            "recall": 0.3489235337787676,
+            "f1-score": 0.4786150712830957,
+            "support": 1347.0
+        },
+        "High": {
+            "precision": 0.5,
+            "recall": 0.0010940919037199124,
+            "f1-score": 0.002183406113537118,
+            "support": 914.0
+        },
+        "Low": {
+            "precision": 0.8461538461538461,
+            "recall": 0.010566762728146013,
+            "f1-score": 0.020872865275142316,
+            "support": 1041.0
+        },
+        "Medium": {
+            "precision": 0.8365294667913938,
+            "recall": 0.991270611057226,
+            "f1-score": 0.9073498636565414,
+            "support": 14434.0
+        },
+        "accuracy": 0.8338971583220568,
+        "macro avg": {
+            "precision": 0.7361084295329063,
+            "recall": 0.33796374986696487,
+            "f1-score": 0.35225530158207913,
+            "support": 17736.0
+        },
+        "weighted avg": {
+            "precision": 0.8140725233028413,
+            "recall": 0.8338971583220568,
+            "f1-score": 0.7761111140604445,
+            "support": 17736.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            470,
+            0,
+            877,
+            0
+        ],
+        [
+            23,
+            1,
+            890,
+            0
+        ],
+        [
+            123,
+            1,
+            14308,
+            2
+        ],
+        [
+            1,
+            0,
+            1029,
+            11
+        ]
+    ],
+    "class_labels": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low"
+    ]
+}

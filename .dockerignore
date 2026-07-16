@@ -1,0 +1,42 @@
+# =========================================================================
+# .dockerignore for Automated Bug Classification System Streamlit App
+# Excludes development files, virtual environments, local logs, and cache
+# to minimize Docker build context and improve build performance.
+# =========================================================================
+
+# --- Python Environment & Package Cache ---
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Version Control Systems ---
+.git/
+.gitignore
+
+# --- IDEs and Editor Configuration ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# --- Logs, Temporary Files & System Backups ---
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# --- Non-Runtime Documentation and Reports ---
+*.docx
+*.pdf
+PHASE_2_COMPLETION_REPORT.md
